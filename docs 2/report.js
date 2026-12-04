@@ -291,7 +291,7 @@ function pdfReportDefinition(m){
     if(s.key==='tfp_growth')sources.push({text:'Penn World Table 11.0 · рост TFP = 100 × изменение ln(rtfpna).',link:'https://www.rug.nl/ggdc/productivity/pwt/',style:'source'});
   }
   content.push({unbreakable:true,stack:[heading('Источники и методика'),
-    {text:'Панель исследования: 216 стран и территорий, 1995–2024. WDI — выгрузка от 11.11.2026. Таблицы и графики используют доступные наблюдения.',style:'note'},...sources,
+    {text:'В панели исследования '+num(countries.length,0)+' стран и территорий, 1995–2024. WDI — выгрузка от 11.11.2026. Таблицы и графики используют доступные наблюдения.',style:'note'},...sources,
     ...(m.keys.includes('tariff_wm_ip')?[{text:'Тариф — обработанный ряд из исходной панели. В отдельных длинных разрывах восстановлены первые три года.',style:'note'}]:[]),
     ...(m.models.length?[{text:'Метод локальных проекций. В модели учтены эффекты стран и лет, два лага шока и исхода. Интерпретация связей зависит от допущений об экзогенности шока.',style:'note'}]:[])]});
   return {pageSize:'A4',pageMargins:[48,53,48,48],info:{title:'Trade Atlas · '+m.name+' · '+reportPeriod(m),author:'Trade Atlas'},
