@@ -99,12 +99,12 @@ function coverageBody(){
  return '<div class="coverage-rings">'+primary.map(k=>{
    const available=mean(S.year,k).n,pct=100*available/countries.length;
    const title=met[k].label+' · '+available+' из '+countries.length+' экономик';
-   return '<div class="coverage-ring" data-tip="'+esc(title)+'"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="ring-track" cx="40" cy="40" r="31"/><circle cx="40" cy="40" r="31" pathLength="100" stroke="'+met[k].color+'" stroke-dasharray="'+pct+' 100" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle">'+num(pct,0)+'%</text></svg><span>'+met[k].label+'</span></div>';
+   return '<div class="coverage-ring" role="img" aria-label="'+esc(title)+' · '+num(pct,0)+'%" data-tip="'+esc(title)+'"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="ring-track" cx="40" cy="40" r="31"/><circle cx="40" cy="40" r="31" pathLength="100" stroke="'+met[k].color+'" stroke-dasharray="'+pct+' 100" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle">'+num(pct,0)+'%</text></svg><span>'+met[k].label+'</span></div>';
  }).join('')+'</div>';
 }
 function overview(){
  const k=S.metric;
- const trend=panel('Динамика показателя',met[k].long+' · '+met[k].unit,'<div class="chartbox">'+overviewChart()+'</div>',button(S.start+' – '+S.end,'overviewOpts','settings-2','pill'));
+ const trend=panel('Динамика показателя',met[k].label+' · '+met[k].unit,'<div class="chartbox">'+overviewChart()+'</div>',button(S.start+' – '+S.end,'overviewOpts','settings-2','pill'));
  const episodes=panel('Торговые эпизоды','Кейсы исследования',Q.cases.map((c,i)=>'<button data-case="'+i+'" class="caseRow"><span class="caseIcon">'+icon(i===0?'git-compare-arrows':i===1?'landmark':'layers')+'</span><span><small>'+esc(c.period)+'</small><b>'+esc(c.title)+'</b></span>'+icon('chevron-right')+'</button>').join(''));
  const measures=panel('Новые торговые ограничения',esc(country(S.iso))+' · меры GTA, шт.','<div class="chartbox measures-body">'+measuresChart()+'</div>','<span class="window-period">'+S.start+'–'+S.end+'</span>');
  const coverage=panel('Покрытие данных','Доля экономик с наблюдением в выбранном году','<div class="coverage-body">'+coverageBody()+'</div>');
