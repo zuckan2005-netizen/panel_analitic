@@ -45,6 +45,9 @@ function dashboardLayout(blocks) {
         moveControl(b, 'earlier', 'Выше', i === 0) + moveControl(b, 'later', 'Ниже', i === ordered.length - 1) +
         '</div></li>').join('') + '</ol><div class="layout-announcement" role="status"></div></section>';
   }
+  if (S.page === 'overview' && ordered.every((block, i) => block.id === currentBlocks[i])) {
+    return '<div class="dashboard-blocks overview-grid">' + ordered.map(blockMarkup).join('') + '</div>';
+  }
   let html = '';
   for (let i = 0; i < ordered.length; i++) {
     const a = ordered[i], b = ordered[i + 1];
